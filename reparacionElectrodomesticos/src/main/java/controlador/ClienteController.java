@@ -41,6 +41,7 @@ public class ClienteController extends HttpServlet {
 
 	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 	String accion = request.getParameter("accion");
+		if (accion == null) accion = "listar";
 	String vistaJSP = "";
 	switch(accion) {
 	case "listar":	
@@ -86,6 +87,7 @@ public class ClienteController extends HttpServlet {
 			throws ServletException, IOException {
 
 		String accion = request.getParameter("accion");
+		if (accion == null) accion = "listar";
 		
 		switch(accion) {
 		case "agregarCliente":

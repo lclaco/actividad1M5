@@ -13,7 +13,7 @@
 	<%@ include file="/WEB-INF/jsp/includes/header.jsp" %>
 		<div class="container">
 			<h1 align="center">Orden de Servicio</h1>
-			<form method="POST" action="/javaPeople-web/AlumnoController" >
+			<form method="POST" action="${pageContext.request.contextPath}/OrdendeServicioController" >
 				<input type="hidden" name="id" value="${ordenDeServicio.id}" />
 				<div class="row g-3">
 				<div class="col-md-2">

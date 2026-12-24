@@ -58,7 +58,7 @@ public class OrdenDeServicioDAOImp implements OrdenDeServicioDAO{
 	public OrdenDeServicio findOrdenDeServicioById(int idOrdenDeServicio) throws SQLException, NamingException {
 		try(
 				Connection conn = DbUtils.getConexion();
-				PreparedStatement ps = conn.prepareStatement("SELECT * FROM ordendetrabajo WHERE idOrdenDeServicio = ?");
+				PreparedStatement ps = conn.prepareStatement("SELECT * FROM ordenDeServicio WHERE idOrdenDeServicio = ?");
 			) {
 			ps.setInt(1, idOrdenDeServicio);
 			ResultSet rs = ps.executeQuery();
@@ -97,7 +97,7 @@ public class OrdenDeServicioDAOImp implements OrdenDeServicioDAO{
 	public void editOrdenDeServicio(OrdenDeServicio ordenDeServicio) throws SQLException, NamingException {
 		try(
 				Connection conn = DbUtils.getConexion();
-				PreparedStatement ps = conn.prepareStatement("UPDATE ordendetrabajo SET fechaactualizacionorden = ?, estado = ? WHERE id_odt = ?");
+				PreparedStatement ps = conn.prepareStatement("UPDATE ordenDeServicio SET fechaactualizacionorden = ?, estado = ? WHERE idOrdenDeServicio = ?");
 			) {
 
 				ps.setObject(1, LocalDate.now());
@@ -111,7 +111,7 @@ public class OrdenDeServicioDAOImp implements OrdenDeServicioDAO{
 	public void deleteOrdenDeServicio(int idOrdenDeServicio) throws SQLException, NamingException {
 		try(
 				Connection conn = DbUtils.getConexion();
-				PreparedStatement ps = conn.prepareStatement("DELETE FROM ordendetrabajo WHERE id_odt = ?");
+				PreparedStatement ps = conn.prepareStatement("DELETE FROM ordenDeServicio WHERE idOrdenDeServicio = ?");
 			) {
 				ps.setInt(1, idOrdenDeServicio);
 				ps.executeUpdate();

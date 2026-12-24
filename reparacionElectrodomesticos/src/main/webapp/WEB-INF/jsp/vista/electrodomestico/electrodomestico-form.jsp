@@ -14,11 +14,23 @@
 	<%@ include file="/WEB-INF/jsp/includes/header.jsp" %>
 		<div class="container">
 			<h1 align="center">Electrodomestico</h1>
-			<form method="POST" action="/javaPeople-web/CarreraController">
+			<form method="POST" action="${pageContext.request.contextPath}/ElectrodomesticoController">
 				<input type="hidden" name="id" value="${electrodomestico.id}" />
 				<div class="mb-3">
 		  			<label for="nombre" class="form-label">Nombre:</label>
 		  			<input type="text" class="form-control" value="${electrodomestico.nombre}" id="nombre" name="nombre" />
+				</div>
+				<div class="mb-3">
+					<label for="falla" class="form-label">Falla:</label>
+					<input type="text" class="form-control" id="falla" name="falla" value="<c:out value="${electrodomestico.falla}" />" required />
+				</div>
+				<div class="mb-3">
+					<label for="cliente_id" class="form-label">Cliente:</label>
+					<select class="form-select" id="cliente_id" name="cliente_id" required>
+						<c:forEach var="cliente" items="${clientes}">
+							<option value="${cliente.id}" ${electrodomestico.cliente_id.id == cliente.id ? 'selected' : ''}><c:out value="${cliente.nombre}" /></option>
+						</c:forEach>
+					</select>
 				</div>
 				<p class="d-flex justify-content-center align-items-center">				
 				<button class="btn btn-outline-primary btn-rounded" type="submit">Guardar</button>

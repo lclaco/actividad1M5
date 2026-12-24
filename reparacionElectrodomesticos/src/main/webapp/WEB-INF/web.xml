@@ -6,7 +6,7 @@
     <welcome-file>index.jsp</welcome-file>
   </welcome-file-list>
   <resource-ref>
-    <description>PostgreSQL de ElephantSQL</description>
+    <description>DataSource PostgreSQL configurado por el contenedor</description>
     <res-ref-name>jdbc/postgres</res-ref-name>
     <res-type>javax.sql.DataSource</res-type>
     <res-auth>Container</res-auth>
@@ -20,5 +20,21 @@
   <servlet-mapping>
     <servlet-name>ClienteController</servlet-name>
     <url-pattern>/ClienteController</url-pattern>
+  </servlet-mapping>
+  <servlet>
+    <servlet-name>ElectrodomesticoController</servlet-name>
+    <servlet-class>controlador.ElectrodomesticoController</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>ElectrodomesticoController</servlet-name>
+    <url-pattern>/ElectrodomesticoController</url-pattern>
+  </servlet-mapping>
+  <servlet>
+    <servlet-name>OrdendeServicioController</servlet-name>
+    <servlet-class>controlador.OrdendeServicioController</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>OrdendeServicioController</servlet-name>
+    <url-pattern>/OrdendeServicioController</url-pattern>
   </servlet-mapping>
 </web-app>

@@ -18,7 +18,7 @@
 			
 			
 			<!-- formulario -->
-			<form method="POST" action="/reparacionElectrodomestico/ClienteController" >
+			<form method="POST" action="${pageContext.request.contextPath}/ClienteController" >
 				<input type="hidden" name="id" value="${cliente.id}" />
 				<div class="row g-3">
 				<div class="col-md-2">

@@ -13,6 +13,8 @@ import java.util.List;
 import javax.naming.NamingException;
 
 import dao.ElectrodomesticoDAO;
+import dao.ElectrodomesticoDAOImp;
+import dao.ClienteDAOImp;
 import dao.OrdenDeServicioDAO;
 import dao.OrdenDeServicioDAOImp;
 
@@ -30,12 +32,14 @@ public class OrdendeServicioController extends HttpServlet {
 	@Override
 	public void init() throws ServletException {
 		super.init();		
+		this.electrodomesticoDAO = new ElectrodomesticoDAOImp(new ClienteDAOImp());
 		this.ordenDeServicioDAO = new OrdenDeServicioDAOImp(this.electrodomesticoDAO);
 	}
 
 	protected void doGet(HttpServletRequest request, HttpServletResponse response)
 			throws ServletException, IOException {
 		String accion = request.getParameter("accion");
+		if (accion == null) accion = "listar";
 		String vistaJSP = "";
 		
 		switch (accion) {
@@ -43,7 +47,7 @@ public class OrdendeServicioController extends HttpServlet {
 			try {
 				int idOrdenDeServicio = Integer.parseInt(request.getParameter("id"));
 				ordenDeServicioDAO.deleteOrdenDeServicio(idOrdenDeServicio);
-				response.sendRedirect("/reparacionElectrodomestico/OrdenDeServicio?accion=listar");
+				response.sendRedirect(request.getContextPath() + "/OrdendeServicioController?accion=listar");
 			} catch (SQLException sqle) {
 				sqle.printStackTrace();
 				response.sendError(500);

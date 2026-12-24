@@ -108,12 +108,13 @@ public class ElectrodomesticoDAOImp implements ElectrodomesticoDAO {
 	public void editElectrodomestico(Electrodomestico electrodomestico) throws SQLException, NamingException {
 		try(
 				Connection conn = DbUtils.getConexion();
-				PreparedStatement ps = conn.prepareStatement("UPDATE electrodomestico SET nombre = ?, falla = ? WHERE id_electrodomestico = ?");
+				PreparedStatement ps = conn.prepareStatement("UPDATE electrodomestico SET nombre = ?, falla = ?, id_cliente = ? WHERE id_electrodomestico = ?");
 			) {
 
 				ps.setString(1, electrodomestico.getNombre());
 				ps.setString(2, electrodomestico.getFalla());
-				ps.setInt(3, electrodomestico.getId());
+				ps.setInt(3, electrodomestico.getCliente_id().getId());
+				ps.setInt(4, electrodomestico.getId());
 				ps.executeUpdate();
 			} 
 		

@@ -12,8 +12,8 @@
             Clientes
           </a>
           <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
-            <li><a class="dropdown-item" href="/javaPeople-web/AlumnoController?accion=form">Crear</a></li>
-            <li><a class="dropdown-item" href="/javaPeople-web/AlumnoController?accion=listar">Ver</a></li>                   
+            <li><a class="dropdown-item" href="${pageContext.request.contextPath}/ClienteController?accion=form">Crear</a></li>
+            <li><a class="dropdown-item" href="${pageContext.request.contextPath}/ClienteController?accion=listar">Ver</a></li>                   
           </ul>          
         </li>
         <li class="nav-item dropdown">
@@ -21,8 +21,8 @@
             Servicio
           </a>
           <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
-            <li><a class="dropdown-item" href="/javaPeople-web/CarreraController?accion=form">Crear</a></li>
-            <li><a class="dropdown-item" href="/javaPeople-web/CarreraController?accion=listar">Ver</a></li>            
+            <li><a class="dropdown-item" href="${pageContext.request.contextPath}/ElectrodomesticoController?accion=form">Crear</a></li>
+            <li><a class="dropdown-item" href="${pageContext.request.contextPath}/ElectrodomesticoController?accion=listar">Ver</a></li>            
           </ul>          
         </li>
       </ul>
